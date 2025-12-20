@@ -2,15 +2,32 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
 
-    <script src="script.js" defer></script>
+  <script src="script.js" type="module" defer></script>
+  <script src="ui-script.js" type="module" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    tic tac toe console version;
+  <div class="container">
+    <button id="00"></button>
+    <button id="01"></button>
+    <button id="02"></button>
+    <button id="10"></button>
+    <button id="11"></button>
+    <button id="12"></button>
+    <button id="20"></button>
+    <button id="21"></button>
+    <button id="22"></button>
+  </div>
+
+  <p class="message"></p>
+  <p class="gameOverMessage"></p>
+  <button id="reset">Reset</button>
 </body>
 
 </html>

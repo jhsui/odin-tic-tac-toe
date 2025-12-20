@@ -1,0 +1,23 @@
+.container button {
+    width: 3rem;
+    height: 3rem;
+
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 15rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+
+    gap: 1rem;
+}
+
+p {
+    height: 1rem;
+}
+
+/* #reset {
+    margin-top: 3rem;
+} */

@@ -1,4 +1,4 @@
-console.log("Hello world!");
+"use strict";
 
 function GameBoard() {
   const row = 3;
@@ -68,6 +68,8 @@ function GameController(
   playerTwoName = "Player Two"
 ) {
   let gameOver = false;
+  const isGameOver = () => gameOver;
+
   const board = GameBoard();
 
   const players = [
@@ -143,35 +145,37 @@ function GameController(
     return false;
   };
 
+  let gameMessage = `${getActivePlayer().token}'s turn`;
+  // let gameMessage = ``;
+  const passGameMessage = () => gameMessage;
+
   const playRound = (row, column) => {
     if (gameOver) {
-      console.log("GAME OVER. Refresh to start a new game.");
+      // console.log("GAME OVER. Refresh to start a new game.");
       return;
     }
 
-    console.log(
-      `Dropping ${getActivePlayer().name}'s token into (${row}, ${column})`
-    );
+    // console.log(
+    //   `Dropping ${getActivePlayer().name}'s token into (${row}, ${column})`
+    // );
 
     if (board.dropToken(row, column, getActivePlayer().token)) {
       if (!checkWinner()) {
         //check tie
         if (!board.getBoard().some(rowHasEmptyCell)) {
           gameOver = true;
-
-          console.log("Tie! GAME OVER!");
+          // console.log("Tie! GAME OVER!");
+          gameMessage = "Tie! GAME OVER!";
           board.printBoard();
-
           return;
         }
-
         switchPlayerTurn();
+        gameMessage = `${getActivePlayer().token}'s turn`;
       } else {
         gameOver = true;
-
-        console.log(`${getActivePlayer().name} win! GAME OVER!`);
+        // console.log(`${getActivePlayer().name} win! GAME OVER!`);
+        gameMessage = `${getActivePlayer().name} win! GAME OVER!`;
         board.printBoard();
-
         return;
       }
       printNewRound();
@@ -183,7 +187,9 @@ function GameController(
   return {
     playRound,
     getActivePlayer,
+    isGameOver,
+    passGameMessage,
   };
 }
 
-const game = GameController();
+export const game = GameController();
