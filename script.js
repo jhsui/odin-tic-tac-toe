@@ -67,7 +67,6 @@ function GameController(
   playerOneName = "Player One",
   playerTwoName = "Player Two"
 ) {
-  let isTie = false;
   let gameOver = false;
   const board = GameBoard();
 
@@ -135,14 +134,6 @@ function GameController(
         currentBoard[winARRAY[i][2][0]][winARRAY[i][2][1]].getValue();
 
       if (!(value1 === value2 && value2 === value3 && value1 !== "")) {
-        //check tie
-        if (!currentBoard.some(rowHasEmptyCell)) {
-          isTie = true;
-          gameOver = true;
-          console.log("Tie! GAME OVER!");
-          return true;
-        }
-
         continue;
       } else {
         return true;
@@ -161,15 +152,26 @@ function GameController(
     console.log(
       `Dropping ${getActivePlayer().name}'s token into (${row}, ${column})`
     );
+
     if (board.dropToken(row, column, getActivePlayer().token)) {
       if (!checkWinner()) {
+        //check tie
+        if (!board.getBoard().some(rowHasEmptyCell)) {
+          gameOver = true;
+
+          console.log("Tie! GAME OVER!");
+          board.printBoard();
+
+          return;
+        }
+
         switchPlayerTurn();
       } else {
-        if (!isTie) {
-          console.log(`${getActivePlayer().name} win! GAME OVER!`);
-        }
-        board.printBoard();
         gameOver = true;
+
+        console.log(`${getActivePlayer().name} win! GAME OVER!`);
+        board.printBoard();
+
         return;
       }
       printNewRound();
