@@ -1,4 +1,5 @@
 "use strict";
+// import { nameOne, nameTwo } from "./ui-script.js";
 
 function GameBoard() {
   const row = 3;
@@ -63,7 +64,7 @@ function Cell() {
   };
 }
 
-function GameController(
+export function GameController(
   playerOneName = "Player One",
   playerTwoName = "Player Two"
 ) {
@@ -84,6 +85,11 @@ function GameController(
       token: "O",
     },
   ];
+
+  const setPlayerNames = (name1, name2) => {
+    players[0].name = name1;
+    players[1].name = name2;
+  };
 
   let activePlayer = players[0];
 
@@ -145,7 +151,7 @@ function GameController(
     return false;
   };
 
-  let gameMessage = `${getActivePlayer().token}'s turn`;
+  let gameMessage = `${getActivePlayer().name}'s turn`;
   // let gameMessage = ``;
   const passGameMessage = () => gameMessage;
 
@@ -170,7 +176,7 @@ function GameController(
           return;
         }
         switchPlayerTurn();
-        gameMessage = `${getActivePlayer().token}'s turn`;
+        gameMessage = `${getActivePlayer().name}'s turn`;
       } else {
         gameOver = true;
         // console.log(`${getActivePlayer().name} win! GAME OVER!`);
@@ -189,7 +195,8 @@ function GameController(
     getActivePlayer,
     isGameOver,
     passGameMessage,
+    setPlayerNames,
   };
 }
 
-export const game = GameController();
+// export const game = GameController(nameOne, nameTwo);
